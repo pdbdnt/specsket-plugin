@@ -2,6 +2,9 @@
 
 Changes to the Specsket plugin (skills and references). The Specsket MCP server is versioned separately; the plugin names the MCP version it was written for where that matters.
 
+## 0.1.0-beta.141 (3 Dec 2026)
+- One page-reading order in the ingestion and discovery skills, before any page is opened: the host's built-in browser, then Chromium the assistant can run, then the page's raw HTML. The visible source review no longer says to carry on with web research when there is no in-app browser, and a site's refusal is not a reason to try the next reader. The record says how the product page was read (`read_with`); the server warns when it is missing and tells the reviewer when only raw HTML was read.
+
 ## 0.1.0-beta.140 (21 Nov 2026)
 - The signed-in review link is described as one-time and valid for about 2 minutes (it was 60 seconds): the README, the distribution README and the product-ingestion and supplier-onboarding skills. Written for MCP 0.71.3. No workflow rule changes.
 
