@@ -35,6 +35,8 @@ Tell the user in a few lines what the storefront has and what is empty before pr
 
 For profile population, follow [research completeness](../../references/vendor-research-completeness.md): research every relevant field from official sources by default, reuse verified canonical values instead of duplicating them, and record why a researched field stays blank. A field nobody researched is unfinished, not blank. When the user asks for specific edits only, make those edits and leave the rest alone; mention that other fields are still outstanding rather than filling them unasked.
 
+When you report what you found, show it in the chat under the storefront section it fills (profile, tagline, description, contact, logo, cover, gallery, collections), each with its value or image preview, source link and status: found, not found, conflicting, saved to draft (text) or imported to draft (images), or live once published. Research the storefront cover photo and the primary profile picture (logo) on the company's own site and official social pages like any other field, and show each candidate with its slot before anything is imported.
+
 Canonical company settings (name, country, website, contact) change the live company identity and use their own validate, stage and apply tools. Storefront fields change only the private draft. Say which of the two an edit touches.
 
 ### 4. Collections

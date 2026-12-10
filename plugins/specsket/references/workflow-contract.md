@@ -4,6 +4,20 @@ Vendor identity, storefront and company-settings evidence rules are in [the oper
 
 The numbered write sequence below is the default strict workflow for ordinary, Ready, and Deep product imports. The capability-gated [recovery capture contract](product-recovery-capture-contract.md) supplies a separate sequence only for explicitly requested incomplete drafts. Do not silently downgrade an import because recovery is available. Existing strict jobs, signed discovery executions, project-aware products, and non-product workflows never change modes implicitly.
 
+## Handling errors
+
+Each error answer says what failed (`code`, `message`), where (`issues[].path`) and, where the server knows it, the fix (`expected`, `recovery_action`, `retryable`). Act on it, and tell the user in plain words when it changes what they asked for:
+
+- An issue with `path` and `expected`: correct that field as `expected` gives it and validate again. An `expected` object whose `kind` ends in `_rule` describes a rule, not a value to copy. Never resend unchanged input.
+- `retryable: true` (a busy queue, a source that did not answer): repeat the same call once, after `retry_after_seconds` when the answer gives it, otherwise after a short wait.
+- `recovery_action: restage_image`: stage the same image again at the draft revision given in `expected`, then confirm the new review.
+- Any other stale or rebase answer: read the current draft or product again and prepare a new review on it. Never reuse the old review.
+- `outcome: unknown` on a write: do not repeat the write. Reconcile or read back the original operation first, as described below.
+- A refusal that needs a person (`change_requires_app_approval`, `delete_requires_app_approval`, permission or access errors): stop, tell the user what was refused and give them the link from the answer. Do not look for another route around it.
+- Warnings do not block. Tell the user about any that mean data will not be saved as given, such as `image_format_unsupported`.
+
+No error makes a confirmation optional: confirming a review is always the user's decision.
+
 ## Visible source review
 
 The browser pass is in [the visible source review](visible-source-review.md): read it before opening a source page. The numbered steps follow.

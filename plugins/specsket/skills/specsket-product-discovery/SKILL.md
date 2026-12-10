@@ -27,7 +27,7 @@ When the user asks which Specsket product fields are available, this is a live c
 
 ## Search the Specsket library first
 
-When the Specsket MCP is connected, call `specsket_search_products` before web research. Turn the request into `keywords` (product type, material, finish, application) plus optional `category`, `countries`, `vendor_ids` and `limit`. Present Specsket results first, in the order returned: they are ranked by relevance only, strong matches first. Show `lead_time` when present and "lead time not stated" otherwise; never treat a missing lead time as unavailable. When `few_results` is true, you may add your own web results after the Specsket results, labelled **not verified**. Do not merge web results into the Specsket list or re-rank Specsket results.
+When the Specsket MCP is connected, call `specsket_search_products` before web research. Turn the request into `keywords` (product type, material, finish, application) plus optional `category`, `countries`, `vendor_ids` and `limit`. Present Specsket results first, in the order returned: they are ranked by relevance only, strong matches first. Show `lead_time` when present and "lead time not stated" otherwise; never treat a missing lead time as unavailable. Also research the web after the Specsket results, labelled **not verified**, when `few_results` is true, when the user asks to source or research beyond the library, and in Specsket-ready extraction and Deep assessment (the library alone is never the whole answer there). Do not merge web results into the Specsket list or re-rank Specsket results.
 
 ### Search by specification values
 
@@ -69,7 +69,7 @@ When the user asks for a cutsheet of a product in the Specsket library, call `sp
 
 For an underspecified request, ask at most three short numbered questions. Put the recommended answer first and always offer to proceed with reasonable assumptions. Ask only about choices that materially affect the shortlist, such as application, geography, budget tier, or required performance.
 
-Use **Fast shortlist** by default for requests such as “find modern tiles in Egypt.” Use **Specsket-ready extraction** when the user wants evidence mapped to current Specsket fields or preparation for review staging. Use **Deep Specsket assessment** when the user explicitly wants authoritative completeness, critical-gap analysis, or server-directed technical research for one or two finalists. When the intent is ambiguous between these depths, ask one concise depth question.
+Use **Fast shortlist** by default for requests such as “find modern tiles in Egypt.” Use **Specsket-ready extraction** when the user wants evidence mapped to current Specsket fields or preparation for review staging, or asks for deeper research, full details or everything about named products. Use **Deep Specsket assessment** when the user explicitly wants authoritative completeness, critical-gap analysis, or server-directed technical research for one or two finalists. When the intent is ambiguous between these depths, ask one concise depth question.
 
 ### Fast shortlist
 
@@ -125,6 +125,15 @@ If the MCP is unavailable or either analysis capability is false, continue only 
 9. Preserve every expected-property state exactly: `verified`, `not_found`, `insufficient_evidence`, `conflicting_evidence`, `not_applicable`, or `requires_vendor_confirmation`.
 
 Never infer performance values from material norms, related products, industry assumptions, or unnamed test systems. Keep series and manufacturer-platform claims at their actual scope. Preserve conflicting references.
+
+## Show findings under Specsket's structure
+
+For Specsket-ready extraction and "full details" answers (a fast shortlist stays compact): read the live `field_catalog` from `specsket_get_product_research_contract` first and research each field it marks searchable and applicable to the product. Show findings by Product Wizard tab > section > field, using the catalog's own labels, each with its value, source link (document and page) and status: confirmed, not found, conflicting or needs vendor confirmation; mark inapplicable fields not applicable. Without ingestion capability, still show this read-only and skip staging preparation. For a Deep assessment, arrange the `specification_report` property states the same way and keep its states exactly.
+
+- **Variants:** their own table, one row per variant with its own values (size, weight, SKU, colour, images); never mix variant and product-level values.
+- **Images:** show the preview, link its source, label the catalog field it fills (for example Product images, Variant images, Technical Drawings). Import nothing.
+- **Documentation:** specifications, technical documents (Download), installation steps and drawings (Instruction, Download), each in its own section linked to its source.
+- **Other findings (no Specsket field):** after the field sections, briefly list vital facts on the manufacturer or vendor page that no catalog field takes (check the live `field_catalog` first; a fact it covers, such as price, stock or certifications where it lists them, goes under that field, not here), each with its source and status. Say these are shown only here and never staged; if the same kind recurs, name it as a possible new field.
 
 ## Present deep results
 
