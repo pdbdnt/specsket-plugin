@@ -2,6 +2,24 @@
 
 Changes to the Specsket plugin (skills and references). The Specsket MCP server is versioned separately; the plugin names the MCP version it was written for where that matters.
 
+## 0.1.0-beta.147 (10 Dec 2026)
+- Discovery: deep answers now end with a short "Other findings (no Specsket field)" list for vital page facts no catalog field takes (checked against the live field catalog first, so a price, stock or certification the catalog covers stays under its field), each with source and status, shown only there and never staged. Ingestion: supplier and representative contact blocks are shown with their source page and the status "from the page, vendor to confirm".
+
+## 0.1.0-beta.146 (10 Dec 2026)
+- Vendor authoring and supplier onboarding: storefront research now also looks for the cover photo and the primary profile picture (logo) and reports every found field in chat under its storefront section, with value or preview, source link and status. Nothing is imported until the user confirms.
+
+## 0.1.0-beta.145 (10 Dec 2026)
+- Discovery: deeper research, full details or "everything about" a named product now use Specsket-ready extraction. Findings are shown under the live field catalog (tab > section > field) with a source link and a confirmed, not found, conflicting or needs-vendor-confirmation status; variants, images (with preview and target field) and documentation (specifications, technical documents, installation steps and drawings) get their own linked sections. Web research now also runs beyond the library for Ready and Deep research, labelled not verified. Supplier onboarding groups what it found under the supplier proposal fields.
+
+## 0.1.0-beta.144 (6 Dec 2026)
+- Ingestion: "import" and "ingest" now both load the ingestion skill and name the same workflow (skill description and one sentence); the server instructions and the ingestion job and authoring kit tool descriptions say it too. Rows that match an existing product are still edits for vendor authoring, not re-ingestion. No tool is renamed.
+
+## 0.1.0-beta.143 (5 Dec 2026)
+- No change to the instructions. The Specsket Admin plugin is now also offered for ChatGPT (Plugins > Add > Upload plugin archive), so the version moves with the new download.
+
+## 0.1.0-beta.142 (5 Dec 2026)
+- "Handling errors" in the workflow contract: what to do with each kind of error answer, linked from the product-ingestion skill. The downloads and coverage gotcha says how files are matched. Written for the server changes in #768 and #769.
+
 ## 0.1.0-beta.141 (3 Dec 2026)
 - One page-reading order in the ingestion and discovery skills, before any page is opened: the host's built-in browser, then Chromium the assistant can run, then the page's raw HTML. The visible source review no longer says to carry on with web research when there is no in-app browser, and a site's refusal is not a reason to try the next reader. The record says how the product page was read (`read_with`); the server warns when it is missing and tells the reviewer when only raw HTML was read.
 

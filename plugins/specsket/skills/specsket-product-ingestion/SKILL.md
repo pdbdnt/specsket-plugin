@@ -1,11 +1,13 @@
 ---
 name: specsket-product-ingestion
-description: Load this first when a user asks to import, add, map, normalize or push new products into Specsket from a spreadsheet, PDF, document or product page URL, before calling any Specsket ingestion or validation tool; it says which contracts to read, how to normalize fields with exact evidence, and how to validate and stage into a governed vendor, Warehouse, unassigned, connected-vendor or designer-private review queue.
+description: Load this first when a user asks to import, ingest, add, map, normalize or push new products into Specsket from a spreadsheet, PDF, document or product page URL, before calling any Specsket ingestion or validation tool; it says which contracts to read, how to normalize fields with exact evidence, and how to validate and stage into a governed vendor, Warehouse, unassigned, connected-vendor or designer-private review queue.
 ---
 
 # Specsket product ingestion
 
 Use this skill only for the `product_ingestion` workflow and `product` entity. Rows that match a product already in Specsket (same SKU or name; see `possible_duplicates`) are updated with the vendor-authoring skill, not re-ingested.
+
+"Import" and "ingest" mean the same workflow here. A row that matches an existing product is an edit: use specsket-vendor-authoring, not re-ingestion.
 
 Use the strict validated product workflow by default for imports, including requests to extract deeply, populate product fields, include variants, or stage complete products. Use the [recovery capture contract](../../references/product-recovery-capture-contract.md) only when the user explicitly requests incomplete review drafts and its three operations are advertised; its procedure then replaces the strict write sequence below. Research, evidence, truthful completeness, destination authorization and human approval remain mandatory. Never strip an existing governed envelope or switch paths to evade authorization, project-assessment, checksum, digest, or receipt failures. Preserve existing signed captures and successful candidates; corrections must not silently duplicate products.
 
@@ -22,6 +24,7 @@ Each step below starts with the references to read before it; read each when its
 - a numbered step of the workflow contract's "Visible source review" when this skill or a reference names it;
 - [the installation and download field rules](../../references/evidence-installation-downloads.md) when you write installation entries or downloads;
 - [staging recovery](../../references/staging-recovery.md) and the evidence contract's "Original operation outcome evidence", when that outcome occurs;
+- "Handling errors" in [the workflow contract](../../references/workflow-contract.md) when a call answers with an error;
 - [the field catalog contract](../../references/field-catalog-contract.md) when the user asks which fields exist or you need the `field_catalog` shape.
 
 ## Strict sequence at a glance
