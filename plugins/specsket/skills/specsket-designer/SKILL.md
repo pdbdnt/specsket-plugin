@@ -5,6 +5,8 @@ description: Help an interior designer find products for a Specsket project, com
 
 # Specsket for designers
 
+Keep the original product and its codes when adding a catalog item to a project. Specsket assigns a missing Base SKU to a new private product. Keep supplier codes separate.
+
 The designer's journey, from a project brief to products placed in rooms and cutsheets. Ordinary product research without a project, and deep specification assessment, are in the product-discovery skill; turning documents into project requirements is in the project-intelligence skill.
 
 The rules throughout:
