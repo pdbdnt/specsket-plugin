@@ -1,11 +1,15 @@
 ---
 name: specsket-product-discovery
-description: Load this before answering any question about products or brands, and before searching the Specsket library or the web for them. It covers finding, comparing or sourcing building products, materials, paint, furniture, fixtures or equipment, including questions that name a manufacturer or model ("compare the X with the Y", "what does <brand> offer for ...", "list its official documents"); never answer such a question from memory. It holds the search filter shapes (specification values such as slip rating or thickness, categories, vendors) and the preliminary-shortlist and deep-comparison rules. Research, compare, and recommend building products in either a fast preliminary shortlist or a deep Specsket-assessed comparison. Use when a user asks to find, search, source, research, shortlist, recommend, compare, or find alternatives among products, materials, fixtures, equipment, or suppliers.
+description: Load this before product or brand questions, Specsket library and web searches, sourcing, recommendations, alternatives and comparisons, including named suppliers, models and official documents. Covers materials, paint, furniture, fixtures and equipment, technical filters, preliminary shortlists and deep assessments.
 ---
 
 # Specsket product discovery
 
-A question that names a brand, manufacturer or model is a product question. Do not answer it from memory: search Specsket and open the official product pages first, then answer, and say when a page could not be opened or the answer rests on search results only.
+For standalone research, call `specsket_search_taxonomy` for `functional_categories` with public terms. Compare the matched `recommended_fields`. Keep shortlists compact. For detailed research follow [category coverage](../../references/workflow-contract.md#category-coverage) read-only. Report lookup gaps.
+
+Keep the supplier’s family code and each orderable variant code separate. An internal Specsket code is never supplier evidence.
+
+For named products, search Specsket and open official pages first. Disclose any reliance on search results alone.
 
 When you can open files, read [the discovery contract](references/discovery-contract.md), [the workflow contract](../../references/workflow-contract.md) with its browser pass in [the visible source review](../../references/visible-source-review.md), [the field catalog contract](../../references/field-catalog-contract.md), [the evidence contract](../../references/evidence-contract.md), and [the product readiness contract](../../references/product-readiness-contract.md). If a file linked here cannot be opened, continue with this file and the server's answers; do not tell the user a file was missing unless a rule you need is not stated here.
 

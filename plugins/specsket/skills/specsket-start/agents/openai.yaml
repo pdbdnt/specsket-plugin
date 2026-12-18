@@ -1,0 +1,4 @@
+interface:
+  display_name: "Specsket Start"
+  short_description: "See what you can do in Specsket and what comes next"
+  default_prompt: "Use $specsket-start to show me what I can do in Specsket and what the next step is."

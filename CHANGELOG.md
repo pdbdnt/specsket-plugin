@@ -2,6 +2,19 @@
 
 Changes to the Specsket plugin (skills and references). The Specsket MCP server is versioned separately; the plugin names the MCP version it was written for where that matters.
 
+## Unreleased
+
+## 0.1.0-beta.151 (13 Dec 2026)
+- Offer an incomplete review draft for eligible field issues. Preserve evidence and confirm the preview before staging.
+
+## 0.1.0-beta.150 (13 Dec 2026)
+- Discovery and ingestion use the live category recommendations. Detailed reports cover variant differences, evidence and gaps. Imports compare saved fields with those findings.
+- Product edits: `form_patch.combination_facts` sets a per-combination price (same currency) or proposal (other currency) and size on an existing product; the proposal page lists them.
+- Ingestion: a selector the page shows that is not a variant axis (Seater, Top, Bases, a single-value choice) goes in the record's `source_options`; the server keeps it on the product as information and flags it for review instead of it being dropped.
+
+## 0.1.0-beta.148 (10 Dec 2026)
+- Ingestion: a document behind a registration or login, on request or with a broken link is written without a url and now stays on the Download tab as a reference with no file. A per-variant price or size the page states goes on its combination (`list_price`, `dimensions`), and a top-view wireframe drawing with its plan size (`wireframe_size`) on the combination it draws; prices stay hidden until the vendor accepts them and wireframes are marked "vendor to confirm". After staging, the candidate summary's `values` (spec values, origin, warranty, contacts, documents, variant sizes) are checked against the source.
+
 ## 0.1.0-beta.147 (10 Dec 2026)
 - Discovery: deep answers now end with a short "Other findings (no Specsket field)" list for vital page facts no catalog field takes (checked against the live field catalog first, so a price, stock or certification the catalog covers stays under its field), each with source and status, shown only there and never staged. Ingestion: supplier and representative contact blocks are shown with their source page and the status "from the page, vendor to confirm".
 

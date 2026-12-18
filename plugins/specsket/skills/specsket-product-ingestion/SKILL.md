@@ -1,15 +1,21 @@
 ---
 name: specsket-product-ingestion
-description: Load this first when a user asks to import, ingest, add, map, normalize or push new products into Specsket from a spreadsheet, PDF, document or product page URL, before calling any Specsket ingestion or validation tool; it says which contracts to read, how to normalize fields with exact evidence, and how to validate and stage into a governed vendor, Warehouse, unassigned, connected-vendor or designer-private review queue.
+description: Start here for every new product, including "start listing their products" after storefront setup. Import, ingest, map, normalize or add from websites, pages, spreadsheets, PDFs or documents into a governed vendor, Warehouse, unassigned, connected-vendor or designer-private review queue.
 ---
 
 # Specsket product ingestion
 
-Use this skill only for the `product_ingestion` workflow and `product` entity. Rows that match a product already in Specsket (same SKU or name; see `possible_duplicates`) are updated with the vendor-authoring skill, not re-ingested.
+Product plan first: after reading the source and before any scope is uploaded, show the user the plan in plain words and wait for a yes. Say which products you would create, how many sizes, finishes or colours each one has ("1 product with 3 sizes"), which are separate products and why, and which families are upcoming or left out. The user's yes covers the scope; staging keeps its own confirmation. This is for new products only: an edit of a saved product goes through vendor authoring and needs no plan.
 
-"Import" and "ingest" mean the same workflow here. A row that matches an existing product is an edit: use specsket-vendor-authoring, not re-ingestion.
+Check existing listings and pending imports. Within scope reconcile navigation, indexes, detail pages and catalogues. Group sizes and references by source family using only documented combinations. Report all families with sources, including exclusions, conflicts and upcoming lines. Keep uncertain availability out of active listings. Before staging show values by Specsket section and field with sources and variants. Share review links on staging. Verify each result after approval.
 
-Use the strict validated product workflow by default for imports, including requests to extract deeply, populate product fields, include variants, or stage complete products. Use the [recovery capture contract](../../references/product-recovery-capture-contract.md) only when the user explicitly requests incomplete review drafts and its three operations are advertised; its procedure then replaces the strict write sequence below. Research, evidence, truthful completeness, destination authorization and human approval remain mandatory. Never strip an existing governed envelope or switch paths to evade authorization, project-assessment, checksum, digest, or receipt failures. Preserve existing signed captures and successful candidates; corrections must not silently duplicate products.
+Follow `category_research`. Preview each `recommended_fields` item from `specsket_search_taxonomy` with evidence or a reason for unavailable, conflicting, unconfirmed or inapplicable. Reconcile saved `category_field_coverage` against sources and flag gaps. See [category coverage](../../references/workflow-contract.md#category-coverage). Missing recommendations never block submission alone.
+
+Record published codes at their actual level. Leave an absent Base SKU to Specsket, including for standalone products. Keep manufacturer references and variant codes intact. Cite supplier evidence for a technical summary and label paraphrases as summaries.
+
+Use this skill only for `product_ingestion` of a `product`. Import and ingest mean the same thing. For an existing product (same SKU or name, see `possible_duplicates`), use specsket-vendor-authoring instead of re-ingesting.
+
+Use the strict validated product workflow by default. Correct unambiguous formatting and retry. On `offer_incomplete_review_draft` with live capture support, explain remaining gaps and offer an incomplete draft. Only if the user explicitly requests incomplete review drafts follow the [recovery capture contract](../../references/product-recovery-capture-contract.md) instead. Preserve evidence and successful candidates. Never convert signed jobs or bypass access, integrity or project checks.
 
 Page-reading order: before you open any web page, find out how you can read pages and use the first that works: (1) the host's built-in browser; (2) Chromium you can run yourself (for example Playwright; look for it, also when the built-in browser does not start, before you say there is none); (3) the page's raw HTML. Use it for discovery and product pages alike (`robots.txt` and sitemaps may be fetched directly) and tell the user which one you used. A search result or a model-written summary of a page is not a reading of it. On the record, write it as `read_with` on the `manufacturer_product_page` trace entry.
 
@@ -56,7 +62,7 @@ Troubleshooting:
 - Receipts last about ten minutes. A validation receipt that is older or has under 120 s left: re-validate the unchanged payload. An expired execution receipt: call `specsket_refresh_product_ingestion_execution_receipt` with the execution id.
 - `issues[].expected` holds the correct value for a wrong supplied value; copy it, or omit the field. Duplicate or unknown `key:` errors name the key.
 
-When `specsket_get_ingestion_candidate_summary` is listed, call it for each accepted `domain_record_id` after staging and report any count lower than the source (zero installation or document counts mean nothing was saved under the native roots it checks, not that the source had none). It cannot approve or publish.
+When `specsket_get_ingestion_candidate_summary` is listed, call it for each accepted `domain_record_id` after staging, check `summary.values` (spec values, origin, warranty, contacts, documents, variant sizes) against the source, and report any count lower than the source or any value that differs (zero installation or document counts mean nothing was saved under the native roots it checks, not that the source had none). It cannot approve or publish.
 
 Before calling any batch complete, reconcile source data to actual saved product fields: primary and gallery images, exact variant identities and supported-axis tuples, technical groups, instructions, documents and applicability, and every source-backed field in the live catalog. State unavailable or unresolved values with evidence and reasons instead of inventing them. Source JSON, accepted record counts and successful saves are not proof of imported images, native variants or transferred files. Inspect a saved representative candidate for every vendor and page shape before continuing a batch, then verify every record's source-to-saved counts; if it lacks source-backed fields, fix the mapping first.
 

@@ -1,5 +1,13 @@
 # Integration workflow contract
 
+## Category coverage
+
+For each product, combine the matched categories’ live `recommended_fields` once per distinct property. Keep additional source-backed specifications. For each recommendation report the value and citation, or a reason for unavailable, conflicting, unconfirmed or inapplicable. Preserve differences by variant, units and test method. Cite both sides of conflicts. Distinguish inaccessible sources from documents checked without a value. If no category resolves, report that and continue general research.
+
+Group missing items with the same reason compactly. Keep research outcomes separate from populated fields. Use only supported schema fields and statuses, never placeholders or invented keys. A missing recommendation is optional for publication. Existing approval and evidence rules still apply.
+
+## Workflow
+
 Vendor identity, storefront and company-settings evidence rules are in [the operator workflow contract](workflow-operator-contract.md); the platform-admin existing-delete custody procedure is in [existing-delete custody reconciliation](existing-delete-custody-reconciliation.md). Read them for those workflows. Supplier onboarding uses the shorter [workflow-contract-non-product.md](workflow-contract-non-product.md); keep it aligned when the steps below change.
 
 The numbered write sequence below is the default strict workflow for ordinary, Ready, and Deep product imports. The capability-gated [recovery capture contract](product-recovery-capture-contract.md) supplies a separate sequence only for explicitly requested incomplete drafts. Do not silently downgrade an import because recovery is available. Existing strict jobs, signed discovery executions, project-aware products, and non-product workflows never change modes implicitly.
