@@ -6,6 +6,8 @@ Use only when the user explicitly requests incomplete review drafts, live `specs
 
 Fetch the current product schema and live field catalog. Inspect accessible source material, retain literal observations and evidence, and identify one intended parent product per record. Do not invent variant combinations or drop unsupported sections just to make ingestion pass. Explain incomplete discovery or ambiguous parent boundaries; unresolved structure remains a review requirement.
 
+A product with variants (selectable options) must use the strict import with `product_presentation.variant_matrix`: a capture cannot create variants, and Specsket refuses one that carries them. Do not remove variants to get a draft saved.
+
 Get explicit consent to prepare an incomplete draft. On recovery, reuse the original evidence for unsaved records only. Reconcile uncertain writes first. Never strip a governed envelope. Confirm the resulting preview separately before staging. Call `specsket_prepare_product_capture` with a `capture` object containing:
 
 - `version`: the advertised capture version; currently `product-recovery-capture@1`.
