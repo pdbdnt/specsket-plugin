@@ -4,6 +4,9 @@ Changes to the Specsket plugin (skills and references). The Specsket MCP server 
 
 ## Unreleased
 
+## 0.1.0-beta.163 (26 Dec 2026)
+- Ingestion: one product keeps all its variants. Light colour goes under Colors, and a choice with no variant option (beam angle, dimming, left or right) goes in Technical Data with its codes. Separate products are only for a separate model.
+
 ## 0.1.0-beta.151 (13 Dec 2026)
 - Offer an incomplete review draft for eligible field issues. Preserve evidence and confirm the preview before staging.
 

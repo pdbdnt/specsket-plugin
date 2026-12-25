@@ -10,7 +10,7 @@ Fast discovery may retain image-less or ambiguously grouped leads only in an exp
 
 Capture source parent identity, every selected orderable identity, manufacturer base name, source design/model/decor/texture distinctions, and evidence before constructing output parents. Derive semantic groups before checking supported option tuples.
 
-Retain source-controlled ordering distinctions even when Specsket does not expose them as selectable axes. Split only for an evidenced unsupported ordering distinction, explicit user topology choice, or the live combination limit. Every selected identity must belong to exactly one output parent. Never omit, duplicate, sample, Cartesian-expand, or treat missing discriminator evidence as equality.
+Retain source-controlled ordering distinctions even when Specsket does not expose them as selectable axes. Split only for a separate model ([One product or several](./ingestion-authoring-rules.md)), an explicit user topology choice, or the live combination limit. Every selected identity must belong to exactly one output parent. Never omit, duplicate, sample, Cartesian-expand, or treat missing discriminator evidence as equality.
 
 Each output parent must retain its immutable source/output parent IDs, exact member identities, split reason, evidenced discriminator keys and values, manufacturer base name, and source-supported display name. Stable identity comes from the source group, not request row position. Do not invent anonymous `Part N`, `Lane N`, `Bucket N`, or `Identity Group N` product names. A genuinely manufacturer-authored numbered name is allowed only with exact naming evidence. If no truthful supported partition and name exists, leave the topology unresolved.
 
