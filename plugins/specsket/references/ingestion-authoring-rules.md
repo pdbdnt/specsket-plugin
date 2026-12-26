@@ -50,9 +50,17 @@ When the current schema is `product@3`, include every profile property's explici
 
 ## Presentation, variants, applicability and images
 
-When capabilities advertise `product-presentation@1`, keep the `product@2` or `product@3` entity submission unchanged and add presentation data only through the advertised route wrapper. Use only Colors, Dimensions, and Material Finish as selectable axes. Put unsupported shared facts in all-variant Technical Data; put non-selectable varying facts in combination-scoped Technical Data; split records when an unsupported field is required to order distinct manufacturer identifiers. Submit exact documented combinations, a stable `external_key` on every object (ids are derived from it; supply ids only on an older Specsket without `chunk_id_derivation`), structured dimension thickness, typed source identities, explicit SKU origin, group scope by combination ID, and applicability evidence. Use the same presentation envelope for validation and staging.
+When capabilities advertise `product-presentation@1`, keep the `product@2` or `product@3` entity submission unchanged and add presentation data only through the advertised route wrapper. Use only Colors, Dimensions, and Material Finish as selectable axes. Put unsupported shared facts in all-variant Technical Data; put non-selectable varying facts in combination-scoped Technical Data. Submit exact documented combinations, a stable `external_key` on every object (ids are derived from it; supply ids only on an older Specsket without `chunk_id_derivation`), structured dimension thickness, typed source identities, explicit SKU origin, group scope by combination ID, and applicability evidence. Use the same presentation envelope for validation and staging.
 
-Before validation, calculate the supported-axis tuple for every typed source identity and prove the tuples are one-to-one within each proposed parent record. Never create a selectable SKU, article, product-code, item-code, `documented-sku`, canonical-URL, or synthetic exact-state axis and never disguise one with the Colors, Dimensions, or Material Finish preset. If two distinct identities collapse to the same supported-axis tuple, or an identity lacks a required supported-axis value, split the affected topology without losing identities, or explicitly exclude the parent. Read `max_combinations_per_output_parent` and its digest from live capabilities; fail closed when the limit is missing or inconsistent. A numeric ceiling is not permission to truncate, sample, or relabel source identity as a supported axis.
+**One product or several.** Keep one product when name, look and main use stay the same:
+
+- Colour and light colour (2700K) are Colors; any size, also 2-seater, is Dimensions; material, surface or housing finish is Material Finish.
+- Any other choice (beam angle, left/right, dimming, voltage, fire rating) goes in Technical Data, one row per choice with its code ("Beam angle 20°: 1006133"), grouped per combination when the codes differ per combination.
+- Codes that differ only by such a choice are one variant in the scope: one is `canonical_identity`, all are in `identity_aliases` (the first 20; Technical Data lists every code), `documented_tuple` holds the supported options only. Submit one combination and at most one inspected state for it; with no supported option at all, leave `variant_matrix` out.
+
+Separate products only when the maker sells the choice as its own model (own name and page, not a page that preselects a colour), look or use differs, most specifications or files differ, or buyers must pick and price that choice. A different code alone is no reason. If unclear, ask in the plan, before saving.
+
+Never disguise a SKU, code, URL or synthetic state as a Colors, Dimensions or Material Finish axis; each combination's option tuple is unique within its record. If an identity lacks a required option value, resolve it or exclude the parent. Read `max_combinations_per_output_parent` and its digest from live capabilities; fail closed when the limit is missing or inconsistent. Never truncate or sample to fit it.
 
 Treat the capability-advertised presentation version as authoritative. Under `product-presentation@2` or later, bind one explicit primary image-bearing selector axis and assign every enabled documented combination exactly one image-resolution state: `exact_combination_override`, `inherited_selector_value`, `parent_fallback`, or `unresolved`. An exact override requires identity- or tuple-specific official evidence and outranks selector inheritance. Selector inheritance requires an evidenced image on the selected primary option value. Parent fallback is allowed only when the source supports that role and the payload opts in explicitly. An unresolved combination must stay image-less, suppress parent fallback, and appear in the topology unresolved nodes. Never derive exact combination ownership from a filename, URL slug, visual similarity, selector representative identity, or nearby card.
 
@@ -72,7 +80,7 @@ Validate the complete submission. Resolve every error through the same schema/ta
 
 ## Rule ids
 
-The kit `core` answer carries the requirements below as `authoring_rules` (ids AR1 to AR10), so a model that never opens this file still sees them. The sections above are the full text; where this list and a section differ, the section governs.
+The kit `core` answer carries the requirements below as `authoring_rules` (ids AR1 to AR11), so a model that never opens this file still sees them. The sections above are the full text; where this list and a section differ, the section governs.
 
 - AR1: the workflow gates are checked before normalising or offering to stage ("Live schema, preview and topology choice").
 - AR2: a field preview precedes validation, every current-schema field, full list by default (same section).
@@ -84,3 +92,4 @@ The kit `core` answer carries the requirements below as `authoring_rules` (ids A
 - AR8: one product-owned primary image per parent, first in `media.images`, with evidence ("Presentation, variants, applicability and images").
 - AR9: every certification label gets one outcome and the counts are shown ("Sources, documents and certifications").
 - AR10: validation is read-only; run it and show its result before any staging offer ("Host tool checks and validation").
+- AR11: fill category, application, style tags and rooms from the source; validation warns when empty (preview contract, "fill all four").
