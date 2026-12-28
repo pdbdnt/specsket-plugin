@@ -55,7 +55,7 @@ Distributed brands: before authoring a copy of another maker's product, check wh
 
 Classification and images:
 - `product_types` accepts only the system types `Material` (building products) and `FF&E` (furniture, fixtures and equipment). Put the supplier or category label in `product_subtypes`. If the type is genuinely unclear, leave `product_types` out and say why.
-- An image URL that returns HTTP 200 and an image Content-Type is not enough evidence. Prefer URLs whose bytes you could confirm are really an image; Specsket rejects unknown bytes, HTML and SVG. Do not use a URL you saw only as a page or thumbnail.
+- An image URL that returns HTTP 200 and an image Content-Type is not enough evidence. Prefer URLs whose bytes you could confirm are really an image; Specsket rejects unknown bytes, HTML and SVG (except drawings). Do not use a URL you saw only as a page or thumbnail.
 
 Troubleshooting:
 - Chunk persistence timeout (57014): abandon the job and start a new scope with smaller partitions; never send a different payload under the old key.
