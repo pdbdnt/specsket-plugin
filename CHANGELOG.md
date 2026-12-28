@@ -4,6 +4,9 @@ Changes to the Specsket plugin (skills and references). The Specsket MCP server 
 
 ## Unreleased
 
+## 0.1.0-beta.165 (28 Dec 2026)
+- Ingestion: read the page's embedded data and the JSON its selectors load, where colour codes, finish numbers and files often are. A maker's colour or material sample goes in `swatch_image_url`, never as a product photo.
+
 ## 0.1.0-beta.164 (28 Dec 2026)
 - Ingestion: SVG files are accepted for technical drawings and wireframes (Specsket stores them as PNG). Photos still cannot be SVG.
 
