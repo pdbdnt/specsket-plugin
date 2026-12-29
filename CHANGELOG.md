@@ -2,6 +2,10 @@
 
 Changes to the Specsket plugin (skills and references). The Specsket MCP server is versioned separately; the plugin names the MCP version it was written for where that matters.
 
+## 0.1.0-beta.167 (29 Dec 2026)
+- One yes to a shown plan now covers every private save of a product import, without special words. The plan names the destination, each product and its main photo, and says what is saved. Approval, publishing, company changes, deleting and edits of products saved before still ask every time.
+- New storefront (administrators): research first, then one plan with the company and its first products, then one yes for the company, its private storefront and the product drafts. The assistant looks once more for what is still empty by itself, and reports once.
+
 ## 0.1.0-beta.166 (29 Dec 2026)
 - Ingestion: one OK can cover a whole import. When the user says to save without asking again, the assistant saves the products to private review without a question before each save. It still shows the plan and each result, and asks when the destination is not clear or the products would change. Approval, publishing, storefront and company changes and edits of saved products still ask every time.
 
