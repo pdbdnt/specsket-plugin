@@ -2,6 +2,15 @@
 
 Changes to the Specsket plugin (skills and references). The Specsket MCP server is versioned separately; the plugin names the MCP version it was written for where that matters.
 
+## 0.1.0-beta.169 (30 Dec 2026)
+
+- A product can be listed under several subcategories, at most 5: what it is first, then its other uses and rooms. Needs MCP 0.78.0.
+
+## 0.1.0-beta.168 (29 Dec 2026)
+- Ingestion: a detail that cannot be confirmed, such as a colour chart nobody finds, no longer holds a product or the others back. It is saved without that value and the gap is named.
+- Plans show the maker's own pictures, never a picture search. The last reply names what is still empty, and planned products that were not saved.
+- New storefront: the logo must be a PNG, JPG, WebP or SVG file; when one is refused the assistant looks once for another.
+
 ## 0.1.0-beta.167 (29 Dec 2026)
 - One yes to a shown plan now covers every private save of a product import, without special words. The plan names the destination, each product and its main photo, and says what is saved. Approval, publishing, company changes, deleting and edits of products saved before still ask every time.
 - New storefront (administrators): research first, then one plan with the company and its first products, then one yes for the company, its private storefront and the product drafts. The assistant looks once more for what is still empty by itself, and reports once.
