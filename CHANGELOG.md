@@ -2,7 +2,8 @@
 
 Changes to the Specsket plugin (skills and references). The Specsket MCP server is versioned separately; the plugin names the MCP version it was written for where that matters.
 
-## Unreleased
+## 0.1.0-beta.166 (29 Dec 2026)
+- Ingestion: one OK can cover a whole import. When the user says to save without asking again, the assistant saves the products to private review without a question before each save. It still shows the plan and each result, and asks when the destination is not clear or the products would change. Approval, publishing, storefront and company changes and edits of saved products still ask every time.
 
 ## 0.1.0-beta.165 (28 Dec 2026)
 - Ingestion: read the page's embedded data and the JSON its selectors load, where colour codes, finish numbers and files often are. A maker's colour or material sample goes in `swatch_image_url`, never as a product photo.
