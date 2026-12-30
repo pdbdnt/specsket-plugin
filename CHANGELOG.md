@@ -2,6 +2,10 @@
 
 Changes to the Specsket plugin (skills and references). The Specsket MCP server is versioned separately; the plugin names the MCP version it was written for where that matters.
 
+## 0.1.0-beta.171 (30 Dec 2026)
+
+- Before a yes that saves pictures, the assistant shows them in the chat with `specsket_show_pictures`: main and variant photos, logo, profile picture, cover and gallery, each with what it is for. Needs MCP 0.80.0.
+
 ## 0.1.0-beta.170 (30 Dec 2026)
 
 - Ingestion: a missing detail never leads to an offer of incomplete drafts; the product is saved without that value. A main photo the plan had none for needs no question.
