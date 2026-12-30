@@ -2,6 +2,11 @@
 
 Changes to the Specsket plugin (skills and references). The Specsket MCP server is versioned separately; the plugin names the MCP version it was written for where that matters.
 
+## 0.1.0-beta.170 (30 Dec 2026)
+
+- Ingestion: a missing detail never leads to an offer of incomplete drafts; the product is saved without that value. A main photo the plan had none for needs no question.
+- Import parts hold 1 or 2 products, and one alone when it has more than 30 variants. When Specsket answers that nothing was saved, the assistant follows its `recovery_action`.
+
 ## 0.1.0-beta.169 (30 Dec 2026)
 
 - A product can be listed under several subcategories, at most 5: what it is first, then its other uses and rooms. Needs MCP 0.78.0.

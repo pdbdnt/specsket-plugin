@@ -89,7 +89,7 @@ The kit `core` answer carries the requirements below as `authoring_rules` (ids A
 - AR5: selectable axes are the kit's `visible_variant_axes` only ("Presentation, variants, applicability and images").
 - AR6: a value the source does not state is never inferred ("Profiles and technical properties").
 - AR7: the manufacturer's literal identity type is kept ("Discovery scope and readiness").
-- AR8: one product-owned primary image per parent, first in `media.images`, with evidence ("Presentation, variants, applicability and images").
+- AR8: one product-owned primary image per parent, first in `media.images` (none when the maker shows none), with evidence ("Presentation, variants, applicability and images").
 - AR9: every certification label gets one outcome and the counts are shown ("Sources, documents and certifications").
 - AR10: validation is read-only; run it and show its result before any staging offer ("Host tool checks and validation").
 - AR11: fill category, application, style tags and rooms from the source; validation warns when empty (preview contract, "fill all four").
