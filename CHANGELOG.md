@@ -2,6 +2,28 @@
 
 Changes to the Specsket plugin (skills and references). The Specsket MCP server is versioned separately; the plugin names the MCP version it was written for where that matters.
 
+## 0.1.0-beta.177 (31 Dec 2026)
+
+- Storefronts: a certificate whose file cannot be found is saved with its number, its dates and a plain note.
+
+## 0.1.0-beta.176 (31 Dec 2026)
+
+- Ingestion: when a room, building or application picture becomes the main photo, the assistant also saves what it shows, and the reviewer reads that under the photo.
+- Ingestion, platform administrators only: a maker whose terms ask for written consent gets its product photos while its storefront is hidden, after its photo permission is set to needed. For everyone else nothing changes: no photo until the maker agrees.
+
+## 0.1.0-beta.175 (31 Dec 2026)
+
+- Ingestion: when a paint, coating or finish has no tin or sample, the picture on the maker's page for exactly this product becomes the main photo, also a room, a building or the product in use.
+
+## 0.1.0-beta.174 (31 Dec 2026)
+
+- Linked products can be taken off a page, link requests answered and storefronts linked in the chat, on connections with the link tools.
+
+## 0.1.0-beta.173 (31 Dec 2026)
+
+- The start skill takes its options and plain word explanations from `start_guide` in the capabilities. Needs MCP 0.85.0.
+- Ingestion: a paint, coating or finish gets the maker's tin or a sample as main photo, never a room. Pages opened for reading are closed again.
+
 ## 0.1.0-beta.172 (30 Dec 2026)
 
 - Ingestion: saving a validated part needs two keys instead of three; Specsket makes the operation id. Needs MCP 0.81.0.

@@ -16,11 +16,11 @@ Each output parent must retain its immutable source/output parent IDs, exact mem
 
 ## One parent primary image
 
-Every output parent requires exactly one `owner_kind: product`, `role: primary` media reference whose `owner_id` is the record's `external_record_id`. `media.images` must contain that same primary first, followed by any other product-owned (`gallery`) references in their canonical order; the validator checks this. Put the product's other photos (extra views, close-ups, room renders) in `media.project_images` as project-owned references (the ingestion preview contract's "Parent primary image"), so `media.images` usually holds only the primary. The variant primary selector is separate and never satisfies this rule.
+Every output parent with a usable main photo requires exactly one `owner_kind: product`, `role: primary` media reference whose `owner_id` is the record's `external_record_id`. `media.images` must contain that same primary first, followed by any other product-owned (`gallery`) references in their canonical order; the validator checks this. Put the product's other photos (extra views, close-ups, room renders) in `media.project_images` as project-owned references (the ingestion preview contract's "Parent primary image"), so `media.images` usually holds only the primary. The variant primary selector is separate and never satisfies this rule.
 
 Prefer an official product hero or packshot with exact ownership evidence. When no parent hero exists, an evidenced member-variant image may be explicitly nominated as representative; retain the represented orderable identity and do not imply identical appearance across siblings. Do not automatically promote the first variant image. One physical asset may serve both evidenced roles without duplicating its bytes.
 
-Scenes, swatches, drawings, logos, siblings, filenames, URL slugs, proximity, and visual similarity do not prove product ownership (a maker's sample of the product's own colour: see the ingestion preview contract's "Parent primary image"). Split design/decor parents require evidence for their own image. Preserve ownership provenance separately from fetch availability.
+Scenes, swatches, drawings, logos, siblings, filenames, URL slugs, proximity, and visual similarity do not prove product ownership (a maker's sample of the product's own colour, or a scene on its own page: see the ingestion preview contract's "Parent primary image"). Split design/decor parents require evidence for their own image. Preserve ownership provenance separately from fetch availability.
 
 ## Preview, validation, and staging
 

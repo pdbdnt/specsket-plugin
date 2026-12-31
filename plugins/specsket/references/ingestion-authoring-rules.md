@@ -6,7 +6,7 @@ Moved verbatim from the ingestion skill so the procedure stays short. Read all o
 
 Extract from the rendered page, not a static fetch alone ([rendered-page extraction](rendered-page-extraction.md)), and model Technical Data by the ingestion preview contract's "Technical Data modelling".
 
-For a supplied product, family, collection, category, or catalogue URL, follow the workflow contract's visible source review before and during extraction: open the supplied page in the in-app browser by default, show each exact official product page as it is checked, and leave the most relevant product page open for the user. Do not use mobile mode or device emulation unless the user requests mobile verification or desktop presentation is unavailable. Structured extraction may run alongside the visible pass; browser visibility does not replace exact field evidence.
+For a supplied product, family, collection, category, or catalogue URL, follow the workflow contract's visible source review before and during extraction: open the supplied page in the in-app browser by default, show each exact official product page as it is checked, and close the pages you opened after reading. Do not use mobile mode or device emulation unless the user requests mobile verification or desktop presentation is unavailable. Structured extraction may run alongside the visible pass; browser visibility does not replace exact field evidence.
 
 Analyze attached client files before making product-specific MCP calls. Follow [the client analysis contract](./client-analysis-contract.md), create resumable family checkpoints for large batches, and keep every value evidence-bound. A local path alone does not make files available to the assistant; inspect only files the host actually exposes.
 
@@ -70,7 +70,7 @@ When capabilities advertise `product-variant-applicability@1`, build that sideca
 
 Download extraction is not upload-only: normalize files and source references as the ingestion preview contract's "Documents and applicability" describes.
 
-Build a source-image inventory before mapping media, and route it by the ingestion preview contract's "Images" (including "Parent primary image" and its physical-versus-logical accounting). Put only canonical parent/product images in `media.images`; put the product's other photos (extra views, close-ups) and project/application scenes in `media.project_images`, selector-value images on their presentation option values, and exact combination images on their presentation combinations. Attach an exact evidence locator to every image association. Select exactly one product-owned primary for each output parent and place its URL first in `media.images`, followed by the same canonical gallery order; a representative member image requires explicit evidence and the represented identity. Reconcile the combination coverage totals before validation.
+Build a source-image inventory before mapping media, and route it by the ingestion preview contract's "Images" (including "Parent primary image" and its physical-versus-logical accounting). Put only canonical parent/product images in `media.images`; put the product's other photos (extra views, close-ups) and project/application scenes (except one chosen as main photo) in `media.project_images`, selector-value images on their presentation option values, and exact combination images on their presentation combinations. Attach an exact evidence locator to every image association. Select exactly one product-owned primary for each output parent and place its URL first in `media.images`, followed by the same canonical gallery order; a representative member image requires explicit evidence and the represented identity. Reconcile the combination coverage totals before validation.
 
 ## Host tool checks and validation
 
@@ -89,7 +89,7 @@ The kit `core` answer carries the requirements below as `authoring_rules` (ids A
 - AR5: selectable axes are the kit's `visible_variant_axes` only ("Presentation, variants, applicability and images").
 - AR6: a value the source does not state is never inferred ("Profiles and technical properties").
 - AR7: the manufacturer's literal identity type is kept ("Discovery scope and readiness").
-- AR8: one product-owned primary image per parent, first in `media.images` (none when the maker shows none), with evidence ("Presentation, variants, applicability and images").
+- AR8: one product-owned primary image per parent, first in `media.images` (none only when its page has none), with evidence ("Presentation, variants, applicability and images").
 - AR9: every certification label gets one outcome and the counts are shown ("Sources, documents and certifications").
 - AR10: validation is read-only; run it and show its result before any staging offer ("Host tool checks and validation").
 - AR11: fill category, application, style tags and rooms from the source; validation warns when empty (preview contract, "fill all four").
