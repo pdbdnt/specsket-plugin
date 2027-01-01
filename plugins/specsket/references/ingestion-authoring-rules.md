@@ -83,7 +83,7 @@ Validate the complete submission. Resolve every error through the same schema/ta
 The kit `core` answer carries the requirements below as `authoring_rules` (ids AR1 to AR11), so a model that never opens this file still sees them. The sections above are the full text; where this list and a section differ, the section governs.
 
 - AR1: the workflow gates are checked before normalising or offering to stage ("Live schema, preview and topology choice").
-- AR2: a field preview precedes validation, every current-schema field, full list by default (same section).
+- AR2: a field preview precedes validation, all fields as rows only on request (same section).
 - AR3: the yes to the shown plan covers its products and structure through completion in private review; later facts get the default and a summary line (same section).
 - AR4: summaries start with `Recommended scope: N products` and link each exact official product-detail URL (same section).
 - AR5: selectable axes are the kit's `visible_variant_axes` only ("Presentation, variants, applicability and images").

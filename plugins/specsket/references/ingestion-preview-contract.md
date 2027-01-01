@@ -101,7 +101,7 @@ Field routing rules:
 - **Project images and drawings.** Photographs of installed projects and the product's additional gallery views go to `media.project_images`; they are not discarded as lifestyle imagery. Technical drawings go to `media.technical_drawings`. Project galleries often sit on a separate projects page: cite that page when it is the source.
 - **Instruction steps and Technical cards.** Each item is `{ title, content }` plus `videoUrl` (a credential-free HTTPS YouTube or other embeddable video link) when the source embeds a video for that step; the server adds the id and order. An `imageUrl` (the picture's own HTTPS link) is copied into Specsket when the source shows that very step. Write steps in the order the source gives them.
 - **Download section.** Give every `downloads.*` item a `category`, the Download-tab section it belongs to: `certifications` (certificates, EPD, HPD, declaration of performance, conformity), `reports` (test reports), `technical_documents` (datasheets, installation or maintenance guides, warranty, SDS), `brochures_catalogue`, `detail_drawings` (CAD, BIM, drawings), `digital_assets` (3D models, textures, render or design-software files) or `other`. Without it the server guesses from the title, and a guess can put a datasheet in the wrong section.
-- **Related and accessory products** named on the product page go to `compatible.relationships` when the target can be identified; otherwise record why they were not mapped.
+- **Compatible products.** Look on every product: `look_for` says what counts. Save each in `compatible.relationships` by the maker's name, also without a code or when Specsket does not have it.
 
 ## Images
 

@@ -15,9 +15,9 @@ Every entry below is accepted exactly as written. Change the values, keep the ke
 ```json
 { "source_type": "technical_datasheet", "source_ids": ["src.datasheet"], "outcome": "checked" }
 ```
-`compatible.relationships.value[]`. `relationship_type` is `accessory`, `product_set`, `recommended`, `related`, `similar`, `installation_materials` or `installation_tools` (not `compatible_with`); name the target by record key or SKU:
+`compatible.relationships.value[]`. `relationship_type` is `accessory`, `product_set`, `recommended`, `related`, `similar`, `installation_materials` or `installation_tools` (not `compatible_with`):
 ```json
-{ "relationship_type": "installation_materials", "target_sku": "ADH-120" }
+{ "relationship_type": "installation_materials", "name": "Tile adhesive", "target_sku": "ADH-120" }
 ```
 Two relationships with the same target and `relationship_type` that differ only in `related_variant_sku` are stored as one; to scope a relationship to some variants, give it `write_once_applies_to` with the combination keys instead of a second entry.
 `product_profile_catalog[]` (minimal; the server fills the rest from the record). Properties list the keys you will observe:
