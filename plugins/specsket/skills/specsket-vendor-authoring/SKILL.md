@@ -45,20 +45,20 @@ Canonical company settings (name, country, website, contact) change the live com
 
 ### 4. Collections
 
-Collections are flat and a product belongs to one collection. Map the site's own structure (division, then category, then product) to collections by naming a collection after the division or category that actually groups the products, and say which levels were folded together.
+Collections are flat and a product belongs to one collection. A product's Series (`collection`) is only the maker's range name: changing it never moves the product. Propose a collection when 2 or more public products that stand in none share a series; by category only on a storefront without collections, with at least 2 groups of 2 or more. At most 24 products in one, and never without a yes. Name it after the division or category of the maker's site that groups the products; say which levels you folded together.
 
-Collections have no tools of their own. They are edited through the storefront change set, in `operations`, with `collection` set to `"collections"`:
+Edit them in `operations` of the change set, with `collection` set to `"collections"`:
 
-- **Create**: `add` with a value holding a `name` and a `slug`. Other fields take their defaults.
+- **Create**: `add` with a value holding a `name` and a `slug`.
 - **Rename or edit**: `update` with the collection's `id` as `key` and only the fields that change.
-- **Delete**: `remove` with the `id` as `key`. The products are kept and become unassigned.
-- **Reorder collections**: `reorder` with `keys` listing every collection `id` once, in the new order. A partial list is rejected.
-- **Assign products**: set `product_ids` on the collection in an `update`. Get the company's own product ids from `specsket_list_vendor_products` (follow `next_cursor` until `has_more` is false). A product belongs to one collection, so to move a product, update both: remove it from the old collection's `product_ids` and add it to the new one's.
-- **Order products**: the order of `product_ids` is the order shown on the storefront. To reorder, send the collection's full `product_ids` list in the new order in an `update`.
+- **Delete**: `remove` with the `id` as `key`. Its products are kept.
+- **Reorder collections**: `reorder` with `keys` listing every collection `id` once, in the new order.
+- **Assign products**: set `product_ids` on the collection in an `update`. Get the company's own product ids from `specsket_list_vendor_products` (follow `next_cursor` until `has_more` is false). To move a product, update both collections.
+- **Order products**: visitors see the order of `product_ids`. To reorder, send all.
 
-Several of these can go in one change set and are reviewed and applied together.
+New collections show once the storefront is published; one without public products reads "Products coming soon". Send `storefront_visible: false` to hide one, and `featured` to feature it.
 
-New collections start hidden. Set `storefront_visible` to show one on the storefront and `featured` to feature it, and mention that a visible collection with no public products shows as empty.
+Collections of brands that a company sells show on its page by themselves: read `brand_collections` in `specsket_list_company_links`, change them with `specsket_change_brand_collections`.
 
 ### 5. Propose, review, confirm
 

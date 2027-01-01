@@ -2,6 +2,18 @@
 
 Changes to the Specsket plugin (skills and references). The Specsket MCP server is versioned separately; the plugin names the MCP version it was written for where that matters.
 
+## 0.1.0-beta.180 (2 Jan 2027)
+
+- Ingestion: the authoring rules agree with the preview contract. The preview shows the filled and the unresolved fields; the full field list only when the user asks.
+
+## 0.1.0-beta.179 (1 Jan 2027)
+
+- Storefronts: new collections are shown from the start and read "Products coming soon" until they have products. The skill says what a Series is, when to propose a collection, and how to choose which collections of brands stand on a dealer's page. Needs MCP 0.97.0.
+
+## 0.1.0-beta.178 (1 Jan 2027)
+
+- Ingestion: the assistant looks for the compatible products of every product (accessories, parts needed to install or use it, spare parts, sets) and saves them by the maker's name, also without a code. Needs MCP 0.95.0.
+
 ## 0.1.0-beta.177 (31 Dec 2026)
 
 - Storefronts: a certificate whose file cannot be found is saved with its number, its dates and a plain note.
