@@ -52,6 +52,15 @@ When the current schema is `product@3`, include every profile property's explici
 
 When capabilities advertise `product-presentation@1`, keep the `product@2` or `product@3` entity submission unchanged and add presentation data only through the advertised route wrapper. Use only Colors, Dimensions, and Material Finish as selectable axes. Put unsupported shared facts in all-variant Technical Data; put non-selectable varying facts in combination-scoped Technical Data. Submit exact documented combinations, a stable `external_key` on every object (ids are derived from it; supply ids only on an older Specsket without `chunk_id_derivation`), structured dimension thickness, typed source identities, explicit SKU origin, group scope by combination ID, and applicability evidence. Use the same presentation envelope for validation and staging.
 
+**Range, product or variant.** Before choosing, open the product pages the given page leads to. `pages_below` (`specsket_read_document`) lists only those under the same address; many sites keep them elsewhere.
+
+- **Range**: a name the maker gives a family of products that differ in form, use or installation (AcouMAX, "available in 10 formats": wall panel, baffle, phone booth). Never one product, nor rows in Technical Data. Its name is the Series (`information.collection`) of each product; the brand stays the company. In a storefront import two or more share one storefront collection of that name; elsewhere fill only the Series. A collection holds 24: split a larger range by sub-range in the plan and set each product's `information.storefront_collection`.
+- **No range**: a category, application, catalogue or dealer page. It gives no Series and no collection. Of ranges inside ranges, use the lowest named one with two or more products. Save a product of two ranges once, under the one its own page names. Accessories and spare parts are compatible items.
+- **Product**: one item of it, with its own page as `information.product_url` and source. Items without a page of their own share the range page: one source parent, one output parent each with `split_reason` `unsupported_axis` and axis `format`, which each `documented_tuple` without a code also holds. Items with neither a code nor two colours cannot be saved so: name them in the plan as left out.
+- **Variant**: the same item in another colour, size or finish, also when that has a page.
+
+What only the range page states (material, colour chart, fire class) goes on each product it can apply to, noted as stated for the range. A chart code shared by the whole range is part of the colour's name, no manufacturer SKU. Where the maker leaves open which products it fits, leave it out and ask the maker.
+
 **One product or several.** Keep one product when name, look and main use stay the same:
 
 - Colour and light colour (2700K) are Colors; any size, also 2-seater, is Dimensions; material, surface or housing finish is Material Finish.
