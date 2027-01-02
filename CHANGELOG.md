@@ -2,6 +2,16 @@
 
 Changes to the Specsket plugin (skills and references). The Specsket MCP server is versioned separately; the plugin names the MCP version it was written for where that matters.
 
+## 0.1.0-beta.182 (2 Jan 2027)
+
+- Ingestion: before the plan, `specsket_read_document` gets the link of each product page and names the files, photos and versions found there. Needs MCP 0.101.0.
+- Ingestion: the rules to count photos and saved values are gone. Specsket compares the names and addresses itself; the assistant shows the values.
+
+## 0.1.0-beta.181 (2 Jan 2027)
+
+- Ingestion: one version of each rule. The scope and presentation parts of the kit are read together before the scope is uploaded; one product is validated with `specsket_validate_single_product` and needs no scope; `read_with` is listed among the fields of a page entry; the preview no longer asks for a scope digest that does not exist yet.
+- Ingestion: the short rule list at the end of the authoring rules is gone. The kit carries it, and the sections above it hold the full text.
+
 ## 0.1.0-beta.180 (2 Jan 2027)
 
 - Ingestion: the authoring rules agree with the preview contract. The preview shows the filled and the unresolved fields; the full field list only when the user asks.
