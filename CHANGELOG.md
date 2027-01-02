@@ -2,6 +2,11 @@
 
 Changes to the Specsket plugin (skills and references). The Specsket MCP server is versioned separately; the plugin names the MCP version it was written for where that matters.
 
+## 0.1.0-beta.183 (2 Jan 2027)
+
+- Vendor authoring: a change to a saved product gives the page and the maker's words of each changed value (`source_evidence.value_sources`).
+- Vendor authoring and ingestion: a file that the product's own page lists under another product's name is kept, with that said in its note, instead of left out.
+
 ## 0.1.0-beta.182 (2 Jan 2027)
 
 - Ingestion: before the plan, `specsket_read_document` gets the link of each product page and names the files, photos and versions found there. Needs MCP 0.101.0.
