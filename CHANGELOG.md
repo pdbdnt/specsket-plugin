@@ -2,6 +2,11 @@
 
 Changes to the Specsket plugin (skills and references). The Specsket MCP server is versioned separately; the plugin names the MCP version it was written for where that matters.
 
+## 0.1.0-beta.184 (2 Jan 2027)
+
+- Ingestion and discovery: a named range whose items differ in form, use or installation is no product. Each item becomes a product, the range's name is its Series, and one storefront collection of that name (at most 24 products) holds them. Colours, sizes and finishes stay variants, also with their own page. The yes to the plan covers the collection it names.
+- Vendor authoring: before a saved product is filled, the assistant checks whether its source page is a range, and proposes to split it.
+
 ## 0.1.0-beta.183 (2 Jan 2027)
 
 - Vendor authoring: a change to a saved product gives the page and the maker's words of each changed value (`source_evidence.value_sources`).
